@@ -1,0 +1,152 @@
+.top-bar {
+    background-color: var(--neutral-800);
+    color: white;
+    padding: var(--space-1) 0;
+    font-size: 0.875rem;
+  }
+  
+  .login-link {
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .login-link:hover {
+    color: var(--neutral-300);
+    text-decoration: none;
+  }
+  
+  .main-nav {
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: var(--space-2) 0;
+    position: relative;
+    z-index: 100;
+  }
+  
+  .logo h1 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  
+  .text-h1 {
+    color: #e63946;
+  }
+  
+  .logo a {
+    text-decoration: none;
+    color: var(--neutral-800);
+  }
+  
+  .nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: var(--space-3);
+  }
+  
+  .nav-links a {
+    color: var(--neutral-700);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--primary);
+  }
+  
+  .menu-toggle {
+    background: none;
+    border: none;
+    color: var(--neutral-700);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  
+  .mobile-hidden {
+    display: none;
+  }
+  
+  .desktop-hidden {
+    display: block; /* predeterminado para mobil */
+  }
+  
+  .mobile-menu {
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  
+  .mobile-menu.open {
+    max-height: 300px;
+  }
+  
+  .mobile-nav-links {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0;
+  }
+  
+  .mobile-nav-links li {
+    margin-bottom: var(--space-2);
+  }
+  
+  .mobile-nav-links a {
+    color: var(--neutral-700);
+    text-decoration: none;
+    font-weight: 500;
+    display: block;
+    padding: var(--space-1) 0;
+  }
+
+  /* Responsive adjustments */
+  @media (min-width: 769px) {
+    .nav-links {
+        display: flex !important; 
+    }
+
+    .mobile-hidden {
+        display: flex !important; 
+    }
+
+    .desktop-hidden {
+        display: none !important; 
+    }
+
+    .mobile-menu {
+        max-height: 0 !important; /* Ensure mobile menu is hidden on desktop */
+        /* Important to override .open class if it somehow persists */
+    }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+        display: none !important; /* Hide main nav on mobile */
+    }
+
+    .mobile-hidden {
+        display: none !important;
+    }
+
+    .desktop-hidden {
+        display: block !important; /* Show mobile toggle on mobile */
+    }
+
+    .mobile-menu {
+        width: 100%;
+        position: absolute;
+        top: 100%; /* Position below the header */
+        left: 0;
+        z-index: 90; /* Below the header itself */
+    }
+
+    .mobile-menu.open {
+        max-height: 500px !important; /* Allow enough height for content */
+    }
+  }

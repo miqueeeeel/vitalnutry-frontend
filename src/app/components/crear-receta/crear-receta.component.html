@@ -1,0 +1,194 @@
+<div class="recipe-form-container">
+  <h1>Crear Nueva Receta</h1>
+
+  <form [formGroup]="recetaForm" (ngSubmit)="onSubmit()" class="recipe-form">
+    <!-- Información básica -->
+    <div class="form-section">
+      <h2>Información Básica</h2>
+
+      <div class="form-group">
+        <label for="nombre">Nombre de la Receta *</label>
+        <input 
+          type="text" 
+          id="nombre" 
+          formControlName="nombre"
+          placeholder="Ej: Paella de Mariscos">
+        <div class="error-message" *ngIf="recetaForm.get('nombre')?.errors?.['required'] && recetaForm.get('nombre')?.touched">
+          El nombre es requerido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripción *</label>
+        <textarea 
+          id="descripcion" 
+          formControlName="descripcion"
+          rows="4"
+          placeholder="Describe brevemente tu receta..."></textarea>
+        <div class="error-message" *ngIf="recetaForm.get('descripcion')?.errors?.['required'] && recetaForm.get('descripcion')?.touched">
+          La descripción es requerida
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="categoria">Categoría *</label>
+          <mat-form-field appearance="fill">
+            <mat-label>Categorías</mat-label>
+            <mat-select formControlName="categorias" multiple>
+              <mat-option *ngFor="let categoria of categorias" [value]="categoria.id">
+                {{ categoria.nombre }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <label for="dificultad">Dificultad *</label>
+          <select id="dificultad" formControlName="dificultad">
+            <option value="">Selecciona la dificultad</option>
+            <option *ngFor="let dificultad of dificultades" [value]="dificultad">
+              {{ dificultad }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="tiempo_preparacion">Tiempo de Preparación (minutos) *</label>
+          <input 
+            type="number" 
+            id="tiempo_preparacion" 
+            formControlName="tiempo_preparacion"
+            min="1">
+        </div>
+        <div class="form-group">
+          <label for="porciones">Porciones *</label>
+          <input 
+            type="number" 
+            id="porciones" 
+            formControlName="porciones"
+            min="1">
+        </div>
+      </div>
+
+      
+      <div class="form-group">
+        <label for="imagenUrl">URL de la Imagen *</label>
+        <input 
+          type="url" 
+          id="imagenUrl" 
+          formControlName="imagenUrl"
+          placeholder="https://ejemplo.com/imagen.jpg">
+      </div>
+    </div>
+
+    <!-- Ingredientes -->
+    <div class="form-section">
+      <h2>Ingredientes</h2>
+      <div formArrayName="ingredientes">
+        <div *ngFor="let ingrediente of ingredientesFormArray.controls; let i = index" [formGroupName]="i" class="ingrediente-item">
+          <div class="form-row">
+            <div class="form-group">
+              <label [for]="'ingrediente' + i">Ingrediente</label>
+              <mat-form-field appearance="fill">
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Busca un ingrediente"
+                  [matAutocomplete]="auto"
+                  formControlName="ingrediente_id">
+                  
+                <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayIngrediente">
+                  <mat-option *ngFor="let ing of filteredIngredientes[i]" [value]="ing.id">
+                    {{ ing.nombre }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+              
+            </div>
+            <div class="form-group">
+              <label [for]="'cantidad' + i">Cantidad (g)</label>
+              <input 
+                type="number" 
+                [id]="'cantidad' + i" 
+                formControlName="cantidad"
+                min="0.1"
+                step="0.1">
+            </div>
+            <!--<div class="form-group">
+              <label [for]="'unidad' + i">Unidad</label>
+              <input 
+                type="text" 
+                [id]="'unidad' + i" 
+                formControlName="unidad"
+                placeholder="Ej: g, ml, tazas">
+            </div>-->
+            <button type="button" class="btn-remove" (click)="removeIngrediente(i)" *ngIf="ingredientesFormArray.length > 1">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn-add" (click)="addIngrediente()">
+        <i class="fas fa-plus"></i> Agregar Ingrediente
+      </button>
+    </div>
+
+    <!-- Instrucciones -->
+    <div class="form-section">
+      <h2>Instrucciones</h2>
+      <div formArrayName="instrucciones">
+        <div *ngFor="let instruccion of instruccionesFormArray.controls; let i = index" class="instruccion-item">
+          <div class="form-group">
+            <label [for]="'instruccion' + i">Paso {{ i + 1 }}</label>
+            <textarea 
+              [id]="'instruccion' + i" 
+              [formControlName]="i"
+              rows="1"
+              placeholder="Describe este paso..."
+              (keydown.enter)="$event.preventDefault(); addInstruccion()"
+              (input)="ingredientesDetectados = detectarIngredientesEnPasos(instruccionesFormArray.value.join(' '))"></textarea>
+          </div>
+          <button type="button" class="btn-remove" (click)="removeInstruccion(i)" *ngIf="instruccionesFormArray.length > 1">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="btn-add" (click)="addInstruccion()">
+        <i class="fas fa-plus"></i> Agregar Paso
+      </button>
+    </div>
+
+    <!-- Ingredientes detectados automáticamente -->
+<!-- Ingredientes detectados automáticamente -->
+<div *ngIf="ingredientesDetectados?.length" class="ingredientes-detectados">
+  <h3 (click)="mostrarDetectados = !mostrarDetectados" class="titulo-expandible">
+    Ingredientes detectados en los pasos:
+    <span class="flecha" [class.abierto]="mostrarDetectados">▼</span>
+  </h3>
+
+  <div class="grid-detectados" *ngIf="mostrarDetectados">
+    <div class="item-detectado" *ngFor="let ing of ingredientesDetectados">
+      <span>{{ ing.nombre }}</span>
+      <button type="button" (click)="agregarIngredienteDetectado(ing)">Añadir</button>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Mensaje de error -->
+    <div class="error-message" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="form-actions">
+      <button type="submit" class="btn-submit" [disabled]="!recetaForm.valid || loading">
+        <span *ngIf="!loading">Crear Receta</span>
+        <span *ngIf="loading">Creando...</span>
+      </button>
+    </div>
+  </form>
+</div>

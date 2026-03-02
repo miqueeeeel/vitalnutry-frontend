@@ -1,0 +1,61 @@
+<header>
+    <div class="top-bar">
+      <div class="container d-flex justify-between align-center">
+        <div class="user-actions">
+          <ng-container *ngIf="usuarioEmail; else noLogin">
+            <span>Bienvenido :D</span>
+            <span class="mx-2">|</span>
+            <a href="#" (click)="logout($event)" class="logout-link">
+              <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </a>
+          </ng-container>
+          <ng-template #noLogin>
+            <a routerLink="/login" class="login-link">
+              <i class="fas fa-user-circle"></i> Iniciar sesión
+            </a>
+            <span class="mx-2">|</span>
+            <a routerLink="/registro" class="register-link">
+              <i class="fas fa-user-plus"></i> Registrarse
+            </a>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+    
+    <nav class="main-nav">
+      <div class="container d-flex justify-between align-center">
+        <div class="logo">
+          <a routerLink="/">
+            <h1><span class="text-h1">Vital</span>nutry</h1>
+          </a>
+        </div>
+        
+        <ul class="nav-links mobile-hidden">
+          <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a></li>
+          <li><a routerLink="/categorias" routerLinkActive="active">Categorías</a></li>
+          <li><a routerLink="/plan-de-comida" routerLinkActive="active">Mejores Planes</a></li>
+          <li *ngIf="usuarioEmail">
+            <a routerLink="/crear-receta" routerLinkActive="active">Crear Receta</a>
+          </li>
+          <li><a routerLink="/buscar-alimentos" routerLinkActive="active">Buscar Alimentos</a></li>
+        </ul>
+        <div class="mobile-menu" [class.open]="mobileMenuOpen">
+          <div class="container">
+            <ul class="mobile-nav-links">
+              <li><a routerLink="/" (click)="closeMobileMenu()">Inicio</a></li>
+              <li><a routerLink="/categorias" (click)="closeMobileMenu()">Categorías</a></li>
+              <li><a routerLink="/plan-de-comida" (click)="closeMobileMenu()">Mejores Planes</a></li>
+              <li><a routerLink="/crear-receta" (click)="closeMobileMenu()">Crear Receta</a></li>
+              <li><a routerLink="/buscar-alimentos" (click)="closeMobileMenu()">Buscar Alimentos</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <button class="menu-toggle desktop-hidden" (click)="toggleMobileMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+    
+    
+  </header>

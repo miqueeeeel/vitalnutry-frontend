@@ -1,0 +1,59 @@
+<div class="container">
+    <h2 class="mb-4">Buscador de Alimentos</h2>
+
+    
+    <div class="search-container">
+      <input 
+        type="text" 
+        class="search-input" 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="onSearch()"
+        placeholder="Buscar alimentos..."
+      >
+
+      <div *ngIf="loading" class="loading">
+        Cargando...
+      </div>
+
+      <div *ngIf="!loading && ingredientes.length === 0" class="no-results">
+        No se encontraron resultados
+      </div>
+
+      <div *ngFor="let ingrediente of ingredientes" class="card">
+        <div class="ingredient-header">
+          <h3>{{ ingrediente.nombre }}</h3>
+          <span class="ingredient-code">Código: {{ ingrediente.codigo }}</span>
+        </div>
+
+        <div *ngIf="ingrediente.infoNutricional" class="nutrition-info">
+          <div class="nutrition-item">
+            <span class="nutrition-label">Calorías</span>
+            <span class="nutrition-value">{{ ingrediente.infoNutricional.calorias || 0 }} kcal</span>
+          </div>
+          <div class="nutrition-item">
+            <span class="nutrition-label">Proteínas</span>
+            <span class="nutrition-value">{{ ingrediente.infoNutricional.proteinas || 0 }}g</span>
+          </div>
+          <div class="nutrition-item">
+            <span class="nutrition-label">Carbohidratos</span>
+            <span class="nutrition-value">{{ ingrediente.infoNutricional.carbohidratos || 0 }}g</span>
+          </div>
+          <div class="nutrition-item">
+            <span class="nutrition-label">Grasas</span>
+            <span class="nutrition-value">{{ ingrediente.infoNutricional.grasas || 0 }}g</span>
+          </div>
+          <div class="nutrition-item">
+            <span class="nutrition-label">Fibra</span>
+            <span class="nutrition-value">{{ ingrediente.infoNutricional.fibra || 0 }}g</span>
+          </div>
+          <div class="nutrition-item">
+            <span class="nutrition-label">Azúcares</span>
+            <span class="nutrition-value">{{ ingrediente.infoNutricional.azucares || 0 }}g</span>
+          </div>
+        </div>
+        <div *ngIf="!ingrediente.infoNutricional" class="no-nutrition-info">
+          No hay información nutricional disponible
+        </div>
+      </div>
+    </div>
+  </div>

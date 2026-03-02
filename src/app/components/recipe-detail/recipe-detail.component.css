@@ -1,0 +1,442 @@
+
+.recipe-detail-container {
+    margin-bottom: var(--space-4);
+  }
+  
+  .recipe-header {
+    background-color: var(--primary);
+    color: white;
+    padding: var(--space-4) 0;
+    margin-bottom: var(--space-4);
+  }
+  
+  .recipe-header-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .breadcrumbs {
+    margin-bottom: var(--space-2);
+    font-size: 0.875rem;
+  }
+  
+  .breadcrumbs a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+  }
+  
+  .breadcrumbs a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  
+  .recipe-title {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-2);
+    color: white;
+  }
+  
+  .recipe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    font-size: 0.95rem;
+  }
+  
+  .recipe-rating, .recipe-author, .recipe-date {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .rating-stars {
+    color: var(--warning);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  
+  .recipe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .recipe-tag {
+    background-color: rgba(255,255,255,0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+  }
+  
+  .recipe-main {
+    padding: 0 var(--space-2);
+  }
+  
+  .recipe-image-container {
+    position: relative;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    margin-bottom: var(--space-3);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  .recipe-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  .heart-btn {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-size: 1.25rem;
+    transition: transform 0.3s ease;
+  }
+  
+  .heart-btn:hover {
+    transform: scale(1.1);
+  }
+  
+  .heart-btn.active i {
+    color: var(--primary);
+  }
+  
+  .recipe-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+    color: var(--neutral-700);
+  }
+  
+  .recipe-price-info {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  
+  .price-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+  }
+  
+  .price-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  
+  .price-badge {
+    background-color: var(--primary);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+  }
+  
+  .price-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .price-main {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  
+  .price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  
+  .price-old {
+    text-decoration: line-through;
+    color: var(--neutral-600);
+    font-size: 1.25rem;
+  }
+  
+  .price-savings {
+    text-align: right;
+  }
+  
+  .savings-percentage {
+    background-color: var(--success);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 0.25rem;
+  }
+  
+  .savings-amount {
+    font-size: 0.9rem;
+    color: var(--neutral-700);
+  }
+  
+  .recipe-ingredients, .recipe-instructions, .recipe-nutrition {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  
+  .recipe-ingredients h3, .recipe-instructions h3, .recipe-nutrition h3 {
+    border-bottom: 2px solid var(--neutral-300);
+    padding-bottom: var(--space-1);
+    margin-bottom: var(--space-3);
+  }
+  
+  .recipe-ingredients h3 span, .recipe-nutrition h3 span {
+    font-weight: normal;
+    font-size: 0.9rem;
+    color: var(--neutral-600);
+  }
+  
+  .ingredients-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .ingredient-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--neutral-200);
+  }
+  
+  .ingredient-name {
+    font-weight: 500;
+  }
+  
+  .ingredient-quantity {
+    margin-left: var(--space-1);
+    color: var(--neutral-600);
+    font-size: 0.9rem;
+    font-weight: normal;
+  }
+  
+  .ingredient-price {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  
+  .ingredient-price .on-sale {
+    color: var(--success);
+    font-weight: 600;
+  }
+  
+  .sale-badge {
+    background-color: var(--success);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+  }
+  
+  .instructions-list {
+    padding-left: 0;
+    margin: 0;
+    counter-reset: instruction;
+  }
+  
+  .instruction-item {
+    display: flex;
+    margin-bottom: var(--space-3);
+    counter-increment: instruction;
+  }
+  
+  .instruction-number {
+    background-color: var(--primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-right: var(--space-2);
+    flex-shrink: 0;
+  }
+  
+  .instruction-text {
+    flex: 1;
+    line-height: 1.6;
+  }
+  
+  .nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: var(--space-3);
+  }
+  
+  .nutrition-item {
+    text-align: center;
+    padding: var(--space-2);
+    background-color: var(--neutral-100);
+    border-radius: 0.5rem;
+  }
+  
+  .nutrition-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  
+  .nutrition-label {
+    font-size: 0.875rem;
+    color: var(--neutral-700);
+  }
+  
+  .recipe-sidebar {
+    position: sticky;
+    top: var(--space-3);
+  }
+  
+  .recipe-info-card, .share-card, .related-recipes {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+  
+  .info-card-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--neutral-200);
+  }
+  
+  .info-card-item:last-child {
+    border-bottom: none;
+  }
+  
+  .info-card-item i {
+    font-size: 1.25rem;
+    color: var(--primary);
+    width: 30px;
+    text-align: center;
+  }
+  
+  .info-label {
+    font-size: 0.875rem;
+    color: var(--neutral-600);
+  }
+  
+  .info-value {
+    font-weight: 600;
+  }
+  
+  .share-card h4, .related-recipes h4 {
+    margin-bottom: var(--space-2);
+    font-size: 1.1rem;
+  }
+  
+  .share-buttons {
+    display: flex;
+    gap: var(--space-1);
+  }
+  
+  .share-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+  
+  .share-btn:hover {
+    transform: translateY(-3px);
+  }
+  
+  .share-btn.facebook {
+    background-color: #3b5998;
+  }
+  
+  .share-btn.twitter {
+    background-color: #1da1f2;
+  }
+  
+  .share-btn.whatsapp {
+    background-color: #25d366;
+  }
+  
+  .share-btn.pinterest {
+    background-color: #bd081c;
+  }
+  
+  .coming-soon {
+    color: var(--neutral-600);
+    font-style: italic;
+  }
+  
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5) 0;
+  }
+  
+  .loading-container p {
+    margin-top: var(--space-2);
+    color: var(--neutral-600);
+  }
+  
+  @media (max-width: 768px) {
+    .recipe-title {
+      font-size: 1.75rem;
+    }
+    
+    .recipe-meta {
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    
+    .price-details {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+    
+    .price-savings {
+      text-align: left;
+    }
+    
+    .recipe-sidebar {
+      margin-top: var(--space-3);
+    }
+  }

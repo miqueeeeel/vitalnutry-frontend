@@ -1,0 +1,69 @@
+<!-- <div class="container">
+  <h2 class="mb-4">Recetas</h2>
+
+  <div class="search-container">
+    <input 
+      type="text" 
+      class="search-input" 
+      [(ngModel)]="searchTerm" 
+      (ngModelChange)="buscarRecetas()"
+      placeholder="Buscar recetas..."
+    >
+
+    <div *ngIf="loading" class="loading">
+      Cargando...
+    </div>
+
+    <div *ngIf="!loading && recetas.length === 0" class="no-results">
+      No se encontraron recetas
+    </div>
+
+    <div *ngFor="let receta of recetas" class="recipe-card">
+      <div class="recipe-header">
+        <h3>{{ receta.titulo }}</h3>
+        <span class="recipe-difficulty">{{ receta.dificultad }}</span>
+      </div>
+
+      <div class="recipe-image" *ngIf="receta.url">
+        <img [src]="receta.url" [alt]="receta.titulo" class="img-fluid">
+      </div>
+
+      <div class="recipe-info">
+        <p class="recipe-description">{{ receta.descripcion }}</p>
+        
+        <div class="recipe-meta">
+          <span><i class="fas fa-clock"></i> {{ receta.tiempoTotal }} min</span>
+
+        </div>
+
+        <div class="recipe-tags">
+          <span *ngFor="let etiqueta of receta.etiquetas" class="tag">
+            {{ etiqueta }}
+          </span>
+        </div>
+
+        <div class="recipe-ingredients">
+          <h4>Ingredientes:</h4>
+          <ul>
+            <li *ngFor="let ingrediente of receta.pasos">
+              {{ ingrediente.nombre }} - {{ ingrediente.unidadMedida }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="recipe-instructions">
+          <h4>Instrucciones:</h4>
+          <ol>
+            <li *ngFor="let instruccion of receta.pasos">
+              {{ instruccion }}
+            </li>
+          </ol>
+        </div>
+
+        <div class="recipe-author">
+          <small>Por: {{ receta.autorNombre }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>  -->

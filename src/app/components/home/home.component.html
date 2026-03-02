@@ -1,0 +1,93 @@
+<div class="home-container">  
+
+  <carousel [interval]="4000" [isAnimated]="true">
+  <slide>
+    <div class="carousel-img-wrapper">
+      <img src="assets/estandarte.jpg" alt="Imagen 1" data-bs-slide="next" class="d-block w-100">
+      <div class="carousel-gradient"></div>
+      <div class="carousel-caption centered">
+        <h1 class="welcome">Descubre el placer de cocinar</h1>
+        <p>Explora nuestras deliciosas recetas y aprende a preparar platos increíbles</p>
+        <a routerLink="/recetas" class="btn btn-primary">Ver todas las recetas</a>
+      </div>
+    </div>
+  </slide>
+  <slide>
+    <div class="carousel-img-wrapper">
+      <img src="assets/1140-family-ccoking-together.jpg" alt="Imagen 2" data-bs-slide="next" class="d-block w-100">
+      <div class="carousel-gradient"></div>
+      
+      <div class="carousel-caption centered">
+        <h1 class="welcome">Informacion de los Alimentos</h1>
+        <a routerLink="/buscar-alimentos" class="btn btn-primary">Informacion de los alimentos</a>
+      </div>
+    </div>
+  </slide>
+</carousel>
+
+  <!-- Categories Section -->
+  <section class="categories-section">
+    <h2>Explora por categorías</h2>
+    <div class="categories-grid">
+      <a *ngFor="let categoria of categorias" 
+         [routerLink]="['/recetas']" 
+         [queryParams]="{categoria: categoria.slug}"
+         class="category-card">
+        <i [class]="categoria.icon"></i>
+        <span>{{ categoria.nombre }}</span>
+      </a>
+    </div>
+  </section>
+  <!--
+  <section class="categories">
+    <div class="section-header">
+      <h2><i class="fas fa-utensils"></i> Explora por Categorías</h2>
+    </div>
+    
+    <div class="category-tiles">
+      <a *ngFor="let category of categories" [routerLink]="['/categoria', category.slug]" class="category-tile">
+        <div class="category-icon">
+          <i [class]="category.icon"></i>
+        </div>
+        <h3>{{ category.name }}</h3>
+      </a>
+    </div>
+  </section>
+
+  -->
+
+  <!-- Recent Recipes Section -->
+  <section class="recipes-section">
+    <div class="section-header">
+      <h2>Recetas recientes</h2>
+      <a routerLink="/recetas" class="view-all">Ver todas</a>
+    </div>
+    
+    <div class="recipes-grid" *ngIf="!loading; else loadingTemplate">
+      <div *ngFor="let receta of recetasRecientes" class="recipe-card-wrapper">
+        <app-recipe-card [receta]="receta" (like)="onLikeReceta($event)"></app-recipe-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Recipes Section -->
+  <section class="recipes-section">
+    <div class="section-header">
+      <h2>Recetas destacadas</h2>
+      <a routerLink="/recetas" class="view-all">Ver todas</a>
+    </div>
+    
+    <div class="recipes-grid" *ngIf="!loading; else loadingTemplate">
+      <div *ngFor="let receta of recetasDestacadas" class="recipe-card-wrapper">
+        <app-recipe-card [receta]="receta" (like)="onLikeReceta($event)"></app-recipe-card>
+      </div>
+    </div>
+  </section>
+
+  <ng-template #loadingTemplate>
+    <div class="loading-container">
+      <div class="loading"></div>
+      <p>Cargando recetas...</p>
+    </div>
+  </ng-template>
+</div>

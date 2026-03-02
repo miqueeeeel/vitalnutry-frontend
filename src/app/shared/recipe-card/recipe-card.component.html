@@ -1,0 +1,47 @@
+<div class="card recipe-card" (click)="onCardClick($event)">
+  <div class="card-img-container">
+    <img [src]="receta.url" [alt]="receta.titulo" class="card-img" />
+
+    <button class="heart-btn"
+            [class.active]="receta.likes"
+            (click)="onLikeClick($event)">
+      <i [ngClass]="receta.likes ? 'fas fa-heart' : 'far fa-heart'"></i>
+    </button>
+  </div>
+
+  <div class="card-body">
+    <div class="card-category">{{ receta.categoria }}</div>
+
+    <h3 class="card-title">
+      {{ receta.titulo }}
+    </h3>
+
+    <p class="card-text description">{{ receta.descripcion }}</p>
+
+    <div class="recipe-meta">
+      <div class="time">
+        <i class="far fa-clock"></i>
+        {{ receta.tiempoTotal }} min
+      </div>
+
+      <div class="difficulty">
+        <i class="fas fa-signal"></i>
+        {{ receta.dificultad }}
+      </div>
+    </div>
+
+    <div class="recipe-tags">
+      <span class="recipe-tag" *ngFor="let categoria of receta.categorias">{{ categoria.nombre }}</span>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <div class="author">
+      <i class="fas fa-user-circle"></i>
+      {{ receta.usuario?.nombre || 'usuario anonimo' }}
+    </div>
+    <div class="date">
+      {{ receta.fechaCreacion | date: 'dd/MM/yyyy' }}
+    </div>
+  </div>
+</div>

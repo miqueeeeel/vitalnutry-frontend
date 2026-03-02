@@ -1,0 +1,372 @@
+<div class="recipe-detail-container" *ngIf="receta; else loading">
+  <div class="recipe-header">
+    <div class="recipe-header-content">
+      <div class="breadcrumbs">
+        <a routerLink="/">Inicio</a> &gt;
+        <!-- Ajusta la ruta de categoría si tienes esa info -->
+        <a *ngIf="receta.categorias?.length" [routerLink]="['/categoria', receta.categorias[0].nombre.toLowerCase()]">
+          {{ receta.categorias[0].nombre }}
+        </a>
+        &gt;
+        <span>{{ receta.titulo }}</span>
+      </div>
+      <h1 class="recipe-title">{{ receta.titulo }}</h1>
+      <div class="recipe-meta">
+        <!--
+        <div class="recipe-rating">
+          <span class="rating-stars">
+            <i class="fas fa-star"></i>
+            {{ receta.rating }}
+          </span>
+          <span class="rating-count">({{ receta.reviewCount }} valoraciones)</span>
+        </div>
+        -->
+        <div class="recipe-author">
+          <i class="fas fa-user-circle"></i>
+          Por {{ receta.usuario?.nombre || '-' }}
+        </div>
+        <div class="recipe-date">
+          <i class="far fa-calendar-alt"></i>
+          {{ receta.fechaCreacion | date:'dd/MM/yyyy' }}
+        </div>
+      </div>
+      <!--
+      <div class="recipe-tags">
+        <span class="recipe-tag" *ngFor="let tag of receta.tags">{{ tag }}</span>
+      </div>
+      -->
+    </div>
+  </div>
+
+  <div class="recipe-main">
+    <div class="row">
+      <div class="col-md-8">
+        <div class="recipe-image-container">
+          <img [src]="receta.url" [alt]="receta.titulo" class="recipe-image">
+          <!--
+          <button class="heart-btn" [class.active]="receta.liked" (click)="toggleLike()">
+            <i class="fas" [class.fa-heart]="receta.liked" [class.fa-heart-o]="!receta.liked"></i>
+          </button>
+          -->
+        </div>
+        <div class="recipe-description">
+          <p>{{ receta.descripcion }}</p>
+        </div>
+        <!--
+        <div class="recipe-price-info">
+          ...
+        </div>
+        -->
+        <div class="recipe-ingredients">
+          <h3>Ingredientes <span>({{ receta.porcion }} personas)</span></h3>
+          <ul class="ingredients-list">
+            <li *ngFor="let ingrediente of receta.recetaIngredientes" class="ingredient-item">
+             <div class="ingredient-name">
+                {{ ingrediente.ingrediente?.nombre }}
+                <span class="ingredient-quantity">
+                  {{ ingrediente.cantidad }}g
+                </span>
+              </div>
+              
+              <!--<div class="ingredient-price" *ngIf="ingrediente.price">
+                <span [class.on-sale]="ingrediente.onSale">{{ ingrediente.price | currency:'EUR' }}</span>
+                <span class="sale-badge" *ngIf="ingrediente.onSale">Oferta</span>
+              </div>-->
+              
+            </li>
+          </ul>
+        </div>
+        <div class="recipe-instructions">
+          <h3>Preparación</h3>
+          <ol class="instructions-list">
+            <li *ngFor="let paso of receta.pasos.split('\n'); let i = index" class="instruction-item">
+              <div class="instruction-number">{{ i + 1 }}</div>
+              <div class="instruction-text">{{ paso }}</div>
+            </li>
+          </ol>
+        </div>
+        
+        <div class="recipe-nutrition" *ngIf="receta.infoNutricionalRecetas?.length"><!--
+          <h3>Información Nutricional</h3>
+          <div class="nutrition-grid">
+            <div class="nutrition-item" *ngFor="let info of receta.infoNutricionalRecetas">
+              <div class="nutrition-value">{{ info.calorias }}</div>
+              <div class="nutrition-label">Calorías</div>
+              <div class="nutrition-valuºe">{{ info.proteinas }}g</div>
+              <div class="nutrition-label">Proteínas</div>
+              <div class="nutrition-value">{{ info.carbohidratos }}g</div>
+              <div class="nutrition-label">Carbohidratos</div>
+              <div class="nutrition-value">{{ info.grasas }}g</div>
+              <div class="nutrition-label">Grasas</div>
+            </div>
+          </div>-->
+          <h3>Información Nutricional</h3>
+          <div class="nutrition-chart" *ngIf="chartOptions?.series">
+  <apx-chart
+    [series]="chartOptions.series"
+    [chart]="chartOptions.chart"
+    [labels]="chartOptions.labels"
+    [colors]="chartOptions.colors"
+    [legend]="chartOptions.legend"
+    [plotOptions]="chartOptions.plotOptions"
+    [responsive]="chartOptions.responsive">
+  </apx-chart>
+</div>
+
+        </div>
+        
+      </div>
+      <div class="col-md-4">
+        <div class="recipe-sidebar">
+          <div class="recipe-info-card">
+            <div class="info-card-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <div class="info-label">Tiempo total</div>
+                <div class="info-value">{{ receta.tiempoTotal }} min</div>
+              </div>
+            </div>
+            <div class="info-card-item">
+              <i class="fas fa-user-friends"></i>
+              <div>
+                <div class="info-label">Porciones</div>
+                <div class="info-value">{{ receta.porcion }}</div>
+              </div>
+            </div>
+            <div class="info-card-item">
+              <i class="fas fa-signal"></i>
+              <div>
+                <div class="info-label">Dificultad</div>
+                <div class="info-value">{{ receta.dificultad }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="share-card">
+            <h4>Compartir receta</h4>
+            <div class="share-buttons">
+              <a href="#" class="share-btn facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="share-btn twitter">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="share-btn whatsapp">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+              <a href="#" class="share-btn pinterest">
+                <i class="fab fa-pinterest-p"></i>
+              </a>
+            </div>
+          </div>
+          <!--
+
+          <div class="related-recipes">
+            ...
+          </div>
+          -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<ng-template #loading>
+  <div class="loading-container">
+    <div class="loading"></div>
+    <p>Cargando receta...</p>
+  </div>
+</ng-template>
+
+<!--
+<div class="recipe-detail-container" *ngIf="recipe; else loading">
+    <div class="recipe-header">
+      <div class="recipe-header-content">
+        <div class="breadcrumbs">
+          <a routerLink="/">Inicio</a> &gt; 
+          <a [routerLink]="['/categoria', recipe.category.toLowerCase()]">{{ recipe.category }}</a> &gt; 
+          <span>{{ recipe.title }}</span>
+        </div>
+        
+        <h1 class="recipe-title">{{ recipe.title }}</h1>
+        
+        <div class="recipe-meta">
+          <div class="recipe-rating">
+            <span class="rating-stars">
+              <i class="fas fa-star"></i>
+              {{ recipe.rating }}
+            </span>
+            <span class="rating-count">({{ recipe.reviewCount }} valoraciones)</span>
+          </div>
+          
+          <div class="recipe-author">
+            <i class="fas fa-user-circle"></i>
+            Por {{ recipe.authorName }}
+          </div>
+          
+          <div class="recipe-date">
+            <i class="far fa-calendar-alt"></i>
+            {{ recipe.createdAt | date:'dd/MM/yyyy' }}
+          </div>
+        </div>
+        
+        <div class="recipe-tags">
+          <span class="recipe-tag" *ngFor="let tag of recipe.tags">{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="recipe-main">
+      <div class="row">
+        <div class="col-md-8">
+          <div class="recipe-image-container">
+            <img [src]="recipe.imageUrl" [alt]="recipe.title" class="recipe-image">
+            <button class="heart-btn" [class.active]="recipe.liked" (click)="toggleLike()">
+              <i class="fas" [class.fa-heart]="recipe.liked" [class.fa-heart-o]="!recipe.liked"></i>
+            </button>
+          </div>
+          
+          <div class="recipe-description">
+            <p>{{ recipe.description }}</p>
+          </div>
+          
+          <div class="recipe-price-info">
+            <div class="price-header">
+              <h3>Precio estimado</h3>
+              <div class="price-badge" *ngIf="recipe.isHot">¡OFERTA CALIENTE!</div>
+            </div>
+            
+            <div class="price-details">
+              <div class="price-main">
+                <span class="price-old" *ngIf="recipe.regularPrice !== recipe.salePrice">{{ recipe.regularPrice | currency:'EUR' }}</span>
+                <span class="price">{{ recipe.salePrice | currency:'EUR' }}</span>
+              </div>
+              
+              <div class="price-savings" *ngIf="recipe.savingsPercentage">
+                <div class="savings-percentage">-{{ recipe.savingsPercentage }}%</div>
+                <div class="savings-amount">
+                  Ahorras: {{ recipe.regularPrice - recipe.salePrice | currency:'EUR' }}
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="recipe-ingredients">
+            <h3>Ingredientes <span>({{ recipe.servings }} personas)</span></h3>
+            <ul class="ingredients-list">
+              <li *ngFor="let ingredient of recipe.ingredients" class="ingredient-item">
+                <div class="ingredient-name">
+                  {{ ingredient.name }}
+                  <span class="ingredient-quantity">{{ ingredient.quantity }}</span>
+                </div>
+                <div class="ingredient-price" *ngIf="ingredient.price">
+                  <span [class.on-sale]="ingredient.onSale">{{ ingredient.price | currency:'EUR' }}</span>
+                  <span class="sale-badge" *ngIf="ingredient.onSale">Oferta</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="recipe-instructions">
+            <h3>Preparación</h3>
+            <ol class="instructions-list">
+              <li *ngFor="let instruction of recipe.instructions; let i = index" class="instruction-item">
+                <div class="instruction-number">{{ i + 1 }}</div>
+                <div class="instruction-text">{{ instruction }}</div>
+              </li>
+            </ol>
+          </div>
+          
+          <div class="recipe-nutrition" *ngIf="recipe.nutritionalInfo">
+            <h3>Información Nutricional <span>(por porción)</span></h3>
+            <div class="nutrition-grid">
+              <div class="nutrition-item">
+                <div class="nutrition-value">{{ recipe.nutritionalInfo.calories }}</div>
+                <div class="nutrition-label">Calorías</div>
+              </div>
+              
+              <div class="nutrition-item">
+                <div class="nutrition-value">{{ recipe.nutritionalInfo.protein }}g</div>
+                <div class="nutrition-label">Proteínas</div>
+              </div>
+              
+              <div class="nutrition-item">
+                <div class="nutrition-value">{{ recipe.nutritionalInfo.carbs }}g</div>
+                <div class="nutrition-label">Carbohidratos</div>
+              </div>
+              
+              <div class="nutrition-item">
+                <div class="nutrition-value">{{ recipe.nutritionalInfo.fat }}g</div>
+                <div class="nutrition-label">Grasas</div>
+              </div>
+              
+              <div class="nutrition-item" *ngIf="recipe.nutritionalInfo.fiber">
+                <div class="nutrition-value">{{ recipe.nutritionalInfo.fiber }}g</div>
+                <div class="nutrition-label">Fibra</div>
+              </div>
+              
+              <div class="nutrition-item" *ngIf="recipe.nutritionalInfo.sugar">
+                <div class="nutrition-value">{{ recipe.nutritionalInfo.sugar }}g</div>
+                <div class="nutrition-label">Azúcares</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <div class="recipe-sidebar">
+            <div class="recipe-info-card">
+              <div class="info-card-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                  <div class="info-label">Tiempo total</div>
+                  <div class="info-value">{{ recipe.prepTime + recipe.cookTime }} min</div>
+                </div>
+              </div>
+              
+              <div class="info-card-item">
+                <i class="fas fa-hourglass-half"></i>
+                <div>
+                  <div class="info-label">Preparación</div>
+                  <div class="info-value">{{ recipe.prepTime }} min</div>
+                </div>
+              </div>
+              
+              <div class="info-card-item">
+                <i class="fas fa-fire"></i>
+                <div>
+                  <div class="info-label">Cocción</div>
+                  <div class="info-value">{{ recipe.cookTime }} min</div>
+                </div>
+              </div>
+              
+              <div class="info-card-item">
+                <i class="fas fa-user-friends"></i>
+                <div>
+                  <div class="info-label">Porciones</div>
+                  <div class="info-value">{{ recipe.servings }}</div>
+                </div>
+              </div>
+              
+              <div class="info-card-item">
+                <i class="fas fa-signal"></i>
+                <div>
+                  <div class="info-label">Dificultad</div>
+                  <div class="info-value">{{ recipe.difficulty }}</div>
+                </div>
+              </div>
+            </div>
+            <div class="related-recipes">
+              <h4>Recetas similares</h4>
+              <p class="coming-soon">Próximamente...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <ng-template #loading>
+    <div class="loading-container">
+      <div class="loading"></div>
+      <p>Cargando receta...</p>
+    </div>
+  </ng-template>-->
