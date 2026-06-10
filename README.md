@@ -1,6 +1,7 @@
 # 🍽️ Recipe Deals — Frontend
 
 Aplicación web desarrollada con **Angular 19** para la gestión y visualización de recetas, planificación de comidas y consulta nutricional. Consume la API REST [`api-nutricion`](../back-project/api-nutricion/README.md).
+<img width="1334" height="896" alt="image" src="https://github.com/user-attachments/assets/e9df0202-7f23-465d-85d8-db1070b8c3e9" />
 
 ---
 
